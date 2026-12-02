@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#131333">
+    <title>Pop the Bubbles!</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="game.js?v=5" defer></script>
+</head>
+<body>
+    <main class="game">
+        <header class="topbar">
+            <a class="wordmark" href="#" aria-label="Pop the Bubbles! arcade">
+                <span class="wordmark-icon" aria-hidden="true">
+                    <svg viewBox="0 0 56 56" role="img">
+                        <circle cx="28" cy="28" r="26.5" fill="#302454" stroke="#9278d8" />
+                        <path d="M12 27c-1-12 6-20 16-20s17 8 16 20v11H12z" fill="#ff83bf" />
+                        <path d="M16 25c0-9 5-15 12-15s12 6 12 15v7c0 8-5 14-12 14s-12-6-12-14z" fill="#ffd7c7" />
+                        <path d="M15 25c1-10 6-16 13-16 7 0 12 6 13 16l-5-5-4-7-5 6-8 3z" fill="#7345ad" />
+                        <path d="M10 23a4 4 0 0 1 4-4h2v15h-2a4 4 0 0 1-4-4zM46 23a4 4 0 0 0-4-4h-2v15h2a4 4 0 0 0 4-4z" fill="#73e5e2" stroke="#302454" stroke-width="2" />
+                        <path d="M21 29h2m10 0h2" stroke="#302454" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M25 36q3 2 6 0" fill="none" stroke="#e66f9d" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M19 44q9-5 18 0l4 5H15z" fill="#c7a8ff" />
+                        <path d="M22 44h12q4 0 5 4l-2 3H19l-2-3q1-4 5-4z" fill="#ff83bf" stroke="#fff" stroke-width="1.5" />
+                        <path d="M23 47v3m-1.5-1.5h3" stroke="#fff" stroke-width="1.3" stroke-linecap="round" />
+                        <circle cx="33" cy="47.5" r="1" fill="#fff" />
+                        <circle cx="36" cy="49.5" r="1" fill="#fff" />
+                    </svg>
+                </span>
+                <span>Lethabo's Arcade!</span>
+            </a>
+            <span class="top-note">Your colorful bubble-popping arcade</span>
+            <div class="account-actions">
+                <span class="account-status" id="accountStatus">Not signed in</span>
+                <button class="account-avatar-button" id="openProfileButton" type="button" aria-label="Open your profile" hidden>
+                    <img class="account-avatar" id="accountAvatar" alt="" hidden>
+                    <span class="avatar-initials" id="accountAvatarInitials" aria-hidden="true">?</span>
+                </button>
+                <button class="account-button" id="signInButton" type="button">Sign in</button>
+                <button class="account-button" id="signOutButton" type="button" hidden>Sign out</button>
+                <span class="account-feedback" id="accountFeedback" role="status" aria-live="polite"></span>
+            </div>
+        </header>
+
+        <section class="landing-page" id="landingPage" aria-labelledby="landingTitle">
+            <div class="landing-frame">
+                <div class="landing-rail" aria-hidden="true">
+                    <span>ARCADE</span>
+                    <span>POP · PLAY · REPEAT</span>
+                </div>
+                <div class="landing-art" aria-hidden="true">
+                    <svg viewBox="0 0 640 520" role="presentation">
+                        <defs>
+                            <radialGradient id="heroBubble" cx="34%" cy="28%" r="72%">
+                                <stop offset="0" stop-color="#fff" stop-opacity=".85" />
+                                <stop offset=".18" stop-color="#73e5e2" stop-opacity=".75" />
+                                <stop offset=".62" stop-color="#247dd4" stop-opacity=".3" />
+                                <stop offset="1" stop-color="#b247df" stop-opacity=".16" />
+                            </radialGradient>
+                            <linearGradient id="heroBurst" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#ff83bf" />
+                                <stop offset="1" stop-color="#8d56ff" />
+                            </linearGradient>
+                            <linearGradient id="heroWand" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#73e5e2" />
+                                <stop offset=".5" stop-color="#c7a8ff" />
+                                <stop offset="1" stop-color="#ff83bf" />
+                            </linearGradient>
+                            <filter id="heroGlow" x="-60%" y="-60%" width="220%" height="220%">
+                                <feGaussianBlur stdDeviation="18" />
+                            </filter>
+                        </defs>
+                        <circle cx="305" cy="275" r="180" fill="#4a2dcd" opacity=".34" filter="url(#heroGlow)" />
+                        <path d="m306 57 37 112 90-78-39 110 133-8-109 74 105 58-129 1 36 113-92-78-55 101-3-122-115 35 79-94-101-52 122-13-56-109 103 77z" fill="url(#heroBurst)" opacity=".86" />
+                        <circle cx="303" cy="254" r="139" fill="url(#heroBubble)" stroke="#c7fffc" stroke-opacity=".86" stroke-width="3" />
+                        <ellipse cx="255" cy="198" rx="45" ry="22" transform="rotate(-35 255 198)" fill="#fff" opacity=".6" />
+                        <ellipse cx="269" cy="219" rx="19" ry="8" transform="rotate(-35 269 219)" fill="#fff" opacity=".46" />
+                        <circle cx="355" cy="316" r="69" fill="#9d6dff" fill-opacity=".12" stroke="#f1c6ff" stroke-opacity=".76" stroke-width="2" />
+                        <ellipse cx="332" cy="287" rx="20" ry="10" transform="rotate(-38 332 287)" fill="#fff" opacity=".55" />
+                        <circle cx="142" cy="327" r="43" fill="url(#heroBubble)" fill-opacity=".52" stroke="#c7fffc" stroke-opacity=".7" stroke-width="2" />
+                        <ellipse cx="130" cy="311" rx="14" ry="7" transform="rotate(-35 130 311)" fill="#fff" opacity=".7" />
+                        <circle cx="453" cy="162" r="30" fill="#ff83bf" fill-opacity=".64" stroke="#ffd4e9" stroke-width="2" />
+                        <ellipse cx="444" cy="152" rx="10" ry="5" transform="rotate(-35 444 152)" fill="#fff" opacity=".75" />
+                        <circle cx="465" cy="375" r="19" fill="#73e5e2" fill-opacity=".72" stroke="#dcfffc" stroke-width="2" />
+                        <circle cx="191" cy="131" r="13" fill="#ffd56d" />
+                        <path d="m79 420 184-190 24 24-184 190-35 12z" fill="#21153f" stroke="#b995ff" stroke-width="4" />
+                        <path d="m89 414 168-174 15 15L104 430z" fill="url(#heroWand)" />
+                        <path d="m246 249 37-38 25 25-37 38z" fill="#73e5e2" stroke="#e4fffd" stroke-width="2" />
+                        <path d="m289 219 21-22 12 12-21 22z" fill="#fff" />
+                        <path d="m108 115 8 20 20 8-20 8-8 20-8-20-20-8 20-8zM513 266l6 15 15 6-15 6-6 15-6-15-15-6 15-6zM394 82l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fff" />
+                        <circle cx="112" cy="230" r="4" fill="#73e5e2" />
+                        <circle cx="520" cy="118" r="5" fill="#ff83bf" />
+                        <circle cx="411" cy="427" r="4" fill="#ffd56d" />
+                    </svg>
+                </div>
+                <div class="landing-content">
+                    <p class="eyebrow">WELCOME TO LETHABO'S ARCADE</p>
+                    <h1 id="landingTitle">Pop the <span>bubbles!</span></h1>
+                    <p class="landing-description">Take a break, chase your best score, and pop your way through three colorful levels.</p>
+                    <div class="landing-highlights" aria-label="Game highlights">
+                        <span>3 levels</span>
+                        <span>90 seconds</span>
+                        <span>Save your scores</span>
+                    </div>
+                    <div class="landing-actions">
+                        <button class="play-button" id="landingSignUpButton" type="button">Sign up <span aria-hidden="true">→</span></button>
+                        <button class="account-button" id="landingSignInButton" type="button">Log in</button>
+                    </div>
+                    <p class="landing-footnote">Already have an account? Log in to continue your game.</p>
+                </div>
+            </div>
+        </section>
+
+        <dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+            <div class="auth-dialog-heading">
+                <h2 id="authTitle">Your arcade account</h2>
+                <button class="auth-close" id="authCloseButton" type="button" aria-label="Close">×</button>
+            </div>
+            <p class="auth-description" id="authDescription">Sign in to play and save your game progress.</p>
+            <div class="auth-forms">
+                <form id="signInForm">
+                    <h3>Sign in</h3>
+                    <label for="signInUsername">Username</label>
+                    <input id="signInUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" required>
+                    <label for="signInPassword">Password</label>
+                    <input id="signInPassword" name="password" type="password" autocomplete="current-password" required>
+                    <button class="play-button auth-submit" type="submit">Sign in</button>
+                    <p class="auth-switch"><button class="auth-link" id="showForgotPasswordButton" type="button">Forgot password?</button></p>
+                    <p class="auth-switch">Don't have an account? <button class="auth-link" id="showSignUpButton" type="button">Create account</button></p>
+                </form>
+                <form id="signUpForm" hidden>
+                    <h3>Create account</h3>
+                    <label for="signUpUsername">Username</label>
+                    <input id="signUpUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" title="Use 3–24 letters, numbers, or underscores." required>
+                    <label for="signUpDisplayName">Display name</label>
+                    <input id="signUpDisplayName" name="displayName" type="text" autocomplete="name" maxlength="80" required>
+                    <label for="signUpEmail">Email address</label>
+                    <input id="signUpEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+                    <label for="signUpPassword">Password</label>
+                    <input id="signUpPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+                    <button class="play-button auth-submit" type="submit">Sign up</button>
+                    <p class="auth-switch">Already have an account? <button class="auth-link" id="showSignInButton" type="button">Sign in</button></p>
+                </form>
+                <form id="forgotPasswordForm" hidden>
+                    <h3>Reset your password</h3>
+                    <p class="auth-form-description">Enter the email address on your account. If it is registered, we will send a secure reset link.</p>
+                    <label for="forgotPasswordEmail">Email address</label>
+                    <input id="forgotPasswordEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+                    <button class="play-button auth-submit" type="submit">Send reset link</button>
+                    <p class="auth-switch">Remembered your password? <button class="auth-link" id="forgotBackToSignInButton" type="button">Sign in</button></p>
+                </form>
+                <form id="resetPasswordForm" hidden>
+                    <h3>Choose a new password</h3>
+                    <input id="resetPasswordToken" name="token" type="hidden">
+                    <label for="newPassword">New password</label>
+                    <input id="newPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+                    <label for="confirmNewPassword">Confirm new password</label>
+                    <input id="confirmNewPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+                    <button class="play-button auth-submit" type="submit">Save new password</button>
+                    <p class="auth-switch"><button class="auth-link" id="resetBackToSignInButton" type="button">Back to sign in</button></p>
+                </form>
+            </div>
+            <p class="auth-notice" id="authNotice" role="status" aria-live="polite"></p>
+        </dialog>
+
+        <section class="profile-page" id="profilePage" aria-labelledby="profileTitle" hidden>
+            <button class="profile-back-button" id="backToGameButton" type="button">← Back to game</button>
+            <div class="profile-card">
+                <div class="profile-identity">
+                    <div class="profile-avatar-wrap">
+                        <img class="profile-avatar" id="profileAvatar" alt="Profile picture" hidden>
+                        <span class="profile-avatar-initials" id="profileAvatarInitials" aria-hidden="true">?</span>
+                    </div>
+                    <div>
+                        <p class="eyebrow">PLAYER PROFILE</p>
+                        <h1 id="profileTitle">Your profile</h1>
+                        <p class="profile-username" id="profileUsername"></p>
+                    </div>
+                </div>
+
+                <div class="profile-stats" aria-label="Game statistics">
+                    <div class="profile-stat">
+                        <span>BEST SCORE</span>
+                        <strong id="profileBestScore">0</strong>
+                    </div>
+                    <div class="profile-stat">
+                        <span>COMPLETED RUNS</span>
+                        <strong id="profileTotalRuns">0</strong>
+                    </div>
+                </div>
+
+                <div class="profile-details">
+                    <div class="profile-section-heading">
+                        <h2>Profile details</h2>
+                        <p id="profileCreatedAt"></p>
+                    </div>
+                    <form id="profileForm">
+                        <div class="profile-fields">
+                            <label for="profileDisplayName">Display name
+                                <input id="profileDisplayName" name="displayName" type="text" maxlength="80" required>
+                            </label>
+                            <label for="profileEmail">Email address
+                                <input id="profileEmail" name="email" type="email" maxlength="254" required>
+                            </label>
+                            <label class="profile-bio-field" for="profileBio">Bio
+                                <textarea id="profileBio" name="bio" maxlength="500" rows="3" placeholder="Tell us a little about yourself"></textarea>
+                            </label>
+                        </div>
+                        <button class="account-button profile-save-button" type="submit">Save profile details</button>
+                    </form>
+
+                    <form class="avatar-upload-form" id="avatarUploadForm">
+                        <label for="profilePictureInput">Profile picture <span>JPEG, PNG, or WebP; up to 2 MB</span></label>
+                        <div class="avatar-upload-controls">
+                            <input id="profilePictureInput" name="picture" type="file" accept="image/jpeg,image/png,image/webp" required>
+                            <button class="account-button" type="submit">Upload picture</button>
+                        </div>
+                    </form>
+                    <p class="profile-notice" id="profileNotice" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="profile-history">
+                    <h2>Game scores</h2>
+                    <p class="profile-history-description">Your completed game runs, newest first.</p>
+                    <div class="profile-history-scroll">
+                        <table>
+                            <thead>
+                                <tr><th scope="col">Game</th><th scope="col">Score</th><th scope="col">Date played</th></tr>
+                            </thead>
+                            <tbody id="profileHistory"></tbody>
+                        </table>
+                    </div>
+                    <p class="profile-empty-history" id="profileEmptyHistory" hidden>No completed games yet. Play a round to see your score here.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="game-card" aria-labelledby="game-title" hidden>
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">READY, SET, POP!</p>
+                    <h1 id="game-title">Pop the <span>bubbles!</span></h1>
+                    <p class="instructions">Pop bubbles across 3 levels, 30 seconds each.</p>
+                </div>
+                <div class="scoreboard" aria-label="Game stats">
+                    <div class="stat level-stat">
+                        <span class="stat-label">LEVEL</span>
+                        <strong id="level">1 — Easy</strong>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">SCORE</span>
+                        <strong id="score">0</strong>
+                    </div>
+                    <div class="stat time-stat">
+                        <span class="stat-label">TIME</span>
+                        <strong><span id="time">30</span><small>s</small></strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timer-track" aria-hidden="true">
+                <div class="timer-bar" id="timerBar"></div>
+            </div>
+
+            <div class="play-area" id="playArea" aria-label="Bubble popping game area">
+                <div class="scenery scenery-one" aria-hidden="true"></div>
+                <div class="scenery scenery-two" aria-hidden="true"></div>
+                <div class="scenery scenery-three" aria-hidden="true"></div>
+                <div class="sparkle sparkle-one" aria-hidden="true">✦</div>
+                <div class="sparkle sparkle-two" aria-hidden="true">✧</div>
+                <div class="sparkle sparkle-three" aria-hidden="true">✦</div>
+                <div class="bubble-layer" id="bubbleLayer"></div>
+
+                <div class="welcome-panel" id="welcomePanel">
+                    <div class="welcome-icon" aria-hidden="true">🫧</div>
+                    <h2 id="panelTitle">Ready to pop?</h2>
+                    <p id="panelMessage">Start on Easy, then take on Hard and Extremely hard. You have 30 seconds per level!</p>
+                    <button class="play-button" id="playButton" type="button">Let's play <span aria-hidden="true">→</span></button>
+                </div>
+
+                <p class="game-message" id="gameMessage" aria-live="polite"></p>
+            </div>
+
+            <footer class="game-footer">
+                <span><span class="footer-sparkle" aria-hidden="true">✦</span> Keep popping, keep smiling.</span>
+                <span class="keyboard-hint">Mouse, touch, or keyboard</span>
+            </footer>
+        </section>
+
+        <p class="page-note" hidden>Made for fun. No bubbles were harmed in the making of this game.</p>
+    </main>
+</body>
+</html>
